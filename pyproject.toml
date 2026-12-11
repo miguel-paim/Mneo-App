@@ -1,0 +1,24 @@
+[project]
+name = "mneo"
+version = "0.1.0"
+description = "Mneo: tarefas, agenda e avisos que chegam na hora certa."
+requires-python = "==3.12.*"
+dependencies = [
+    "django>=5.2,<5.3",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["**/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ"]
+
+[tool.ruff.format]
+quote-style = "double"
