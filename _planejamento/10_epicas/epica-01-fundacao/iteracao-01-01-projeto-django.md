@@ -1,7 +1,7 @@
 # Iteração 01-01 · Projeto Django com uv e settings por ambiente
 
 - **Épica:** 01 · Fundação
-- **Estado:** Pendente
+- **Estado:** Em revisão
 - **Branch sugerida:** iteracao/01-01-projeto-django
 - **Depende de:** —
 - **Especificação:** —
@@ -46,13 +46,13 @@ O repositório tem um projeto Django 5.2 que instala com `uv sync`, roda localme
 
 ## Critérios de aceitação
 
-- [ ] `uv sync` instala as dependências a partir do `uv.lock` sem erros.
-- [ ] `uv run python manage.py check` termina sem erros com `DJANGO_SETTINGS_MODULE=config.settings.dev`.
-- [ ] `GET /saude/` responde 200 com `{"status": "ok"}`, verificado por um teste automatizado.
-- [ ] Sem `SECRET_KEY` no ambiente, o app não inicia e mostra uma mensagem que diz qual variável falta.
-- [ ] `grep` por `SECRET_KEY =` com um valor literal no código não encontra nada fora de `.env.example`.
-- [ ] `config/settings/prod.py` define `DEBUG = False`.
-- [ ] `LICENSE` existe na raiz com o aviso de copyright de Miguel Paim.
+- [x] `uv sync` instala as dependências a partir do `uv.lock` sem erros.
+- [x] `uv run python manage.py check` termina sem erros com `DJANGO_SETTINGS_MODULE=config.settings.dev`.
+- [x] `GET /saude/` responde 200 com `{"status": "ok"}`, verificado por um teste automatizado.
+- [x] Sem `SECRET_KEY` no ambiente, o app não inicia e mostra uma mensagem que diz qual variável falta.
+- [x] `grep` por `SECRET_KEY =` com um valor literal no código não encontra nada fora de `.env.example`.
+- [x] `config/settings/prod.py` define `DEBUG = False`.
+- [x] `LICENSE` existe na raiz com o aviso de copyright de Miguel Paim.
 
 ## Fora do escopo
 

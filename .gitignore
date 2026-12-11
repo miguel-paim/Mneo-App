@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+
+# Django
+staticfiles/
+media/
+*.log
+
+# Segredos (o .env.example é versionado)
+.env
+.env.*
+!.env.example
+
+# Executável do Tailwind CSS (baixado por cada desenvolvedor)
+tailwindcss
+tailwindcss.exe
+tailwindcss-*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

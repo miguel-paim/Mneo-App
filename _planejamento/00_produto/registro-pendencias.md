@@ -2,8 +2,8 @@
 
 **Backlog e fonte única de verdade do trabalho pendente.** Se este arquivo divergir de qualquer outro documento de planejamento sobre o estado do trabalho, prevalece ele.
 
-- **Última atualização:** 2026-12-10
-- **Iteração ativa:** nenhuma (a próxima é a 01-01)
+- **Última atualização:** 2026-12-11
+- **Iteração ativa:** 01-01, em revisão (branch `iteracao/01-01-projeto-django`)
 - **Próximo marco:** Épica 01 · Fundação concluída, com o app respondendo em produção no Alwaysdata
 - **Entrega comprometida:** nenhuma data definida
 - **Fluxo de branches vigente:** uma branch por iteração (`iteracao/XX-YY-descricao-curta`), com merge em `main` feito pelo desenvolvedor
@@ -18,7 +18,7 @@ Só as épicas abertas. Ao fechar uma épica, as linhas dela vão para `registro
 
 | Iteração | Nome | Épica | Estado | Depende de | Diários |
 | :------- | :--- | :---- | :----- | :--------- | :------ |
-| 01-01 | Projeto Django com uv e settings por ambiente | 01 | Pendente | — | — |
+| 01-01 | Projeto Django com uv e settings por ambiente | 01 | Em revisão | — | [diario-01-01](../10_epicas/epica-01-fundacao/diarios/diario-01-01.md) |
 | 01-02 | MariaDB local e modelo de usuário próprio | 01 | Pendente | 01-01 | — |
 | 01-03 | Template base, Tailwind v4 e tradução | 01 | Pendente | 01-01 | — |
 | 01-04 | Primeiro deploy no Alwaysdata | 01 | Pendente | 01-02, 01-03 | — |
@@ -39,7 +39,7 @@ O que está comprometido e falta construir, por ordem de prioridade. Um item atr
 
 | Prioridade | Item | Tipo | Especificação | Iteração | Depende de | Estado |
 | :--------- | :--- | :--- | :------------ | :------- | :--------- | :----- |
-| Alta | Projeto Django com uv, settings por ambiente e rota de verificação de saúde | Técnico | — | 01-01 | — | Pendente |
+| Alta | Projeto Django com uv, settings por ambiente e rota de verificação de saúde | Técnico | — | 01-01 | — | Em revisão |
 | Alta | Conexão com MariaDB 11.8 local e modelo de usuário próprio com e-mail | Técnico | — | 01-02 | Projeto Django | Pendente |
 | Alta | Template base, compilação do Tailwind v4 e tradução preparada | Técnico | — | 01-03 | Projeto Django | Pendente |
 | Alta | Primeiro deploy no Alwaysdata pelo GitHub Actions, com a rota de saúde respondendo | Técnico | — | 01-04 | MariaDB, template base | Pendente |
@@ -131,3 +131,4 @@ Uma linha por mudança, com o link do diário que traz o detalhe. Nada é apagad
 | 2026-12-11 | Indicador de adoção definido: usuários ativos por semana, medidos no banco, sem meta por enquanto. |
 | 2026-12-11 | MVP sem data fixa: sai quando as épicas 01 a 06 forem concluídas. |
 | 2026-12-11 | Textos legais: rascunho redigido pelo agente na Iteração 06-02 e aprovado pelo desenvolvedor antes de publicar. |
+| 2026-12-11 | Iteração 01-01 executada e em revisão: projeto Django 5.2 com uv, settings por ambiente, `/saude/`, `LICENSE` e ruff. Proposta P-001 para o `AGENTS.md`. [diario-01-01](../10_epicas/epica-01-fundacao/diarios/diario-01-01.md) |
