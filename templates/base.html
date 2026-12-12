@@ -1,0 +1,16 @@
+{% load i18n static %}<!doctype html>
+{# O idioma do documento fica fixo em pt-BR até o produto ganhar espanhol e inglês. #}
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Mneo{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-lg focus:bg-superficie focus:px-4 focus:py-2">{% translate "Pular para o conteúdo" %}</a>
+  <main id="conteudo" class="mx-auto max-w-conteudo px-4 py-8">
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

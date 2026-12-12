@@ -1,0 +1,118 @@
+/* Fonte do CSS do Mneo. Compile com o CLI standalone do Tailwind (veja o AGENTS.md).
+   Os valores vêm do DESIGN.md; nunca edite static/css/app.css à mão. */
+
+@import "tailwindcss" source(none);
+@source "../../templates";
+@source "../../apps";
+
+/* Fontes auto-hospedadas (DESIGN.md, seção 3). O caminho é relativo a este arquivo compilado. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/bricolage-grotesque-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/figtree-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/figtree-latin-600-normal.woff2") format("woff2");
+}
+
+/* Tokens do DESIGN.md (seções 2, 3 e 9). Valores do modo claro; o escuro redefine abaixo.
+   "static" mantém todas as variáveis no CSS, mesmo as que ainda nenhuma tela usa. */
+@theme static {
+  /* Só existem as cores e os tamanhos do DESIGN.md: os padrões do Tailwind são removidos. */
+  --color-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+
+  --color-fundo: #faf8f5;
+  --color-superficie: #ffffff;
+  --color-divisoria: #e4e0d9;
+  --color-borda: #8a8594;
+  --color-texto: #1c1b22;
+  --color-texto-secundario: #5b5866;
+  --color-primaria: #0e5e63;
+  --color-primaria-hover: #0a4a4e;
+  --color-sobre-primaria: #ffffff;
+  --color-em-breve: #f2a33a;
+  --color-critico: #b42318;
+  --color-critico-hover: #912018;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-texto: "Figtree", system-ui, sans-serif;
+
+  --container-conteudo: 720px;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.625rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.125rem;
+}
+
+/* Modo escuro: segue o sistema, ou o atributo data-tema="escuro" quando existir. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fundo: #121417;
+    --color-superficie: #1b1f24;
+    --color-divisoria: #2c3138;
+    --color-borda: #6b7079;
+    --color-texto: #eceae6;
+    --color-texto-secundario: #a6a3ad;
+    --color-primaria: #5fc4c0;
+    --color-primaria-hover: #86d6d2;
+    --color-sobre-primaria: #121417;
+    --color-critico: #ff8a7a;
+    --color-critico-hover: #ffa799;
+  }
+}
+
+[data-tema="escuro"] {
+  --color-fundo: #121417;
+  --color-superficie: #1b1f24;
+  --color-divisoria: #2c3138;
+  --color-borda: #6b7079;
+  --color-texto: #eceae6;
+  --color-texto-secundario: #a6a3ad;
+  --color-primaria: #5fc4c0;
+  --color-primaria-hover: #86d6d2;
+  --color-sobre-primaria: #121417;
+  --color-critico: #ff8a7a;
+  --color-critico-hover: #ffa799;
+}
+
+@layer base {
+  body {
+    @apply bg-fundo font-texto text-base text-texto;
+  }
+
+  h1 {
+    @apply font-display text-2xl font-semibold;
+  }
+
+  /* Foco sempre visível, com pelo menos 2 px (DESIGN.md). */
+  :focus-visible {
+    outline: 2px solid var(--color-primaria);
+    outline-offset: 2px;
+  }
+}

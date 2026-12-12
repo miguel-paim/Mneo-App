@@ -2,8 +2,8 @@
 
 **Backlog e fonte única de verdade do trabalho pendente.** Se este arquivo divergir de qualquer outro documento de planejamento sobre o estado do trabalho, prevalece ele.
 
-- **Última atualização:** 2026-12-11
-- **Iteração ativa:** 01-02, em revisão (branch `iteracao/01-02-mariadb-usuario`)
+- **Última atualização:** 2026-12-12
+- **Iteração ativa:** 01-03, em revisão (branch `iteracao/01-03-template-tailwind-traducao`)
 - **Próximo marco:** Épica 01 · Fundação concluída, com o app respondendo em produção no Alwaysdata
 - **Entrega comprometida:** nenhuma data definida
 - **Fluxo de branches vigente:** uma branch por iteração (`iteracao/XX-YY-descricao-curta`), com merge em `main` feito pelo desenvolvedor
@@ -19,8 +19,8 @@ Só as épicas abertas. Ao fechar uma épica, as linhas dela vão para `registro
 | Iteração | Nome | Épica | Estado | Depende de | Diários |
 | :------- | :--- | :---- | :----- | :--------- | :------ |
 | 01-01 | Projeto Django com uv e settings por ambiente | 01 | Concluída | — | [diario-01-01](../10_epicas/epica-01-fundacao/diarios/diario-01-01.md) |
-| 01-02 | MariaDB local e modelo de usuário próprio | 01 | Em revisão | 01-01 | [diario-01-02](../10_epicas/epica-01-fundacao/diarios/diario-01-02.md) |
-| 01-03 | Template base, Tailwind v4 e tradução | 01 | Pendente | 01-01 | — |
+| 01-02 | MariaDB local e modelo de usuário próprio | 01 | Concluída | 01-01 | [diario-01-02](../10_epicas/epica-01-fundacao/diarios/diario-01-02.md) |
+| 01-03 | Template base, Tailwind v4 e tradução | 01 | Em revisão | 01-01 | [diario-01-03](../10_epicas/epica-01-fundacao/diarios/diario-01-03.md) |
 | 01-04 | Primeiro deploy no Alwaysdata | 01 | Pendente | 01-02, 01-03 | — |
 
 As iterações das épicas 02 a 06 estão nomeadas na definição de cada épica e serão geradas ao fechar a épica anterior.
@@ -40,8 +40,8 @@ O que está comprometido e falta construir, por ordem de prioridade. Um item atr
 | Prioridade | Item | Tipo | Especificação | Iteração | Depende de | Estado |
 | :--------- | :--- | :--- | :------------ | :------- | :--------- | :----- |
 | Alta | Projeto Django com uv, settings por ambiente e rota de verificação de saúde | Técnico | — | 01-01 | — | Concluída |
-| Alta | Conexão com MariaDB 11.8 local e modelo de usuário próprio com e-mail | Técnico | — | 01-02 | Projeto Django | Em revisão |
-| Alta | Template base, compilação do Tailwind v4 e tradução preparada | Técnico | — | 01-03 | Projeto Django | Pendente |
+| Alta | Conexão com MariaDB 11.8 local e modelo de usuário próprio com e-mail | Técnico | — | 01-02 | Projeto Django | Concluída |
+| Alta | Template base, compilação do Tailwind v4 e tradução preparada | Técnico | — | 01-03 | Projeto Django | Em revisão |
 | Alta | Primeiro deploy no Alwaysdata pelo GitHub Actions, com a rota de saúde respondendo | Técnico | — | 01-04 | MariaDB, template base | Pendente |
 | Alta | Tokens do sistema de design, layout base responsivo, logo e favicon | Técnico | — | Épica 02 | — | Pendente |
 | Alta | Cadastro, confirmação de e-mail, login, logout e recuperação de senha | Funcionalidade | [spec-contas-de-usuario](../20_especificacoes/spec-contas-de-usuario.md) | Épica 02 | Modelo de usuário, provedor de e-mail | Pendente |
@@ -134,3 +134,5 @@ Uma linha por mudança, com o link do diário que traz o detalhe. Nada é apagad
 | 2026-12-11 | Iteração 01-01 executada e em revisão: projeto Django 5.2 com uv, settings por ambiente, `/saude/`, `LICENSE` e ruff. Proposta P-001 para o `AGENTS.md`. [diario-01-01](../10_epicas/epica-01-fundacao/diarios/diario-01-01.md) |
 | 2026-12-11 | Iteração 01-01 aprovada pelo desenvolvedor (5 testes OK no PC dele) e integrada na `main` pelo pull request #1: Concluída. |
 | 2026-12-11 | Iteração 01-02 executada e em revisão: conexão com MariaDB, app `contas` com `Usuario` (login por e-mail) e primeira migração. [diario-01-02](../10_epicas/epica-01-fundacao/diarios/diario-01-02.md) |
+| 2026-12-11 | Iteração 01-02 aprovada pelo desenvolvedor (17 testes OK no MariaDB 11.8.10 dele) e integrada na `main` pelo pull request #2: Concluída. |
+| 2026-12-12 | Iteração 01-03 executada e em revisão: template base, CSS do Tailwind v4 com os tokens do `DESIGN.md`, fontes auto-hospedadas, página inicial e catálogo de traduções. [diario-01-03](../10_epicas/epica-01-fundacao/diarios/diario-01-03.md) |
