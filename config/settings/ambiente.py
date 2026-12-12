@@ -38,3 +38,19 @@ def ler_lista(nome: str, padrao: list[str] | None = None) -> list[str]:
     if bruto is None:
         return list(padrao or [])
     return [item.strip() for item in bruto.split(",") if item.strip()]
+
+
+def ler_texto(nome: str, padrao: str) -> str:
+    """Lê uma variável de texto; se não existir ou estiver vazia, usa o padrão."""
+    return os.environ.get(nome, "").strip() or padrao
+
+
+def ler_inteiro(nome: str, padrao: int) -> int:
+    """Lê uma variável numérica. Um valor que não é número interrompe a inicialização."""
+    bruto = os.environ.get(nome, "").strip()
+    if not bruto:
+        return padrao
+    try:
+        return int(bruto)
+    except ValueError:
+        raise ImproperlyConfigured(f"A variável de ambiente {nome} deve ser um número.") from None

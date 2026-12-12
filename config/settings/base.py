@@ -5,7 +5,7 @@ dev.py e prod.py importam tudo daqui e mudam só o necessário.
 
 from pathlib import Path
 
-from .ambiente import exigir
+from .ambiente import exigir, ler_inteiro, ler_texto
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "apps.nucleo",
+    "apps.contas",
 ]
 
 MIDDLEWARE = [
@@ -54,8 +55,22 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# O banco (MariaDB 11.8) é configurado na Iteração 01-02. Até lá não há conexão.
-DATABASES: dict = {}
+# MariaDB 11.8 em todos os ambientes. Os dados de conexão vêm do ambiente.
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": exigir("DJANGO_DB_NAME"),
+        "USER": exigir("DJANGO_DB_USER"),
+        "PASSWORD": exigir("DJANGO_DB_PASSWORD"),
+        "HOST": ler_texto("DJANGO_DB_HOST", padrao="127.0.0.1"),
+        "PORT": str(ler_inteiro("DJANGO_DB_PORT", padrao=3306)),
+        "OPTIONS": {"charset": "utf8mb4"},
+        "TEST": {"CHARSET": "utf8mb4", "COLLATION": "utf8mb4_unicode_ci"},
+    }
+}
+
+# Modelo de usuário próprio, definido antes da primeira migração (login por e-mail).
+AUTH_USER_MODEL = "contas.Usuario"
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
