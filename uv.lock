@@ -31,6 +31,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "django" },
+    { name = "mysqlclient" },
 ]
 
 [package.dev-dependencies]
@@ -39,10 +40,23 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "django", specifier = ">=5.2,<5.3" }]
+requires-dist = [
+    { name = "django", specifier = ">=5.2,<5.3" },
+    { name = "mysqlclient", specifier = ">=2.3.2" },
+]
 
 [package.metadata.requires-dev]
 dev = [{ name = "ruff", specifier = ">=0.17.7" }]
+
+[[package]]
+name = "mysqlclient"
+version = "2.3.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/68/f3/386809ab30cfbb44a8f87f9341dae5f703090761953e06a7308b7150310e/mysqlclient-2.3.2.tar.gz", hash = "sha256:d8921cc2e8aa0e7f7c1c0b69b17e3a6f370dae235c7e7716938959dac84de4eb", size = 104570, upload-time = "2026-11-18T10:16:02.218Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ed/23/f0d8161070f022468ac170b3ba95b115dc3593debd165f620701d8dce71a/mysqlclient-2.3.2-cp312-cp312-win_amd64.whl", hash = "sha256:7d79b7ee8c59d5a0c45db811f4ef6af06d00a88ca31f2b2f73a96d7ec269821f", size = 218013, upload-time = "2026-11-18T10:15:47.475Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/2f/61e546354f28819e57c088211d5fe37148725843870ee95e81e4593fc986/mysqlclient-2.3.2-cp312-cp312-win_arm64.whl", hash = "sha256:e5736a77a99971ae5dc5f65ccf10b0e451c95ae4f4532a2ff27ac7c8139b1c29", size = 212387, upload-time = "2026-11-18T10:15:48.63Z" },
+]
 
 [[package]]
 name = "ruff"

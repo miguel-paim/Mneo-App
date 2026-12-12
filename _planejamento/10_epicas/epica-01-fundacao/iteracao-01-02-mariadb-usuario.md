@@ -1,7 +1,7 @@
 # Iteração 01-02 · MariaDB local e modelo de usuário próprio
 
 - **Épica:** 01 · Fundação
-- **Estado:** Pendente
+- **Estado:** Em revisão
 - **Branch sugerida:** iteracao/01-02-mariadb-usuario
 - **Depende de:** 01-01
 - **Especificação:** —
@@ -23,6 +23,7 @@ O projeto se conecta a um MariaDB 11.8 local e tem um modelo de usuário própri
 
 - E-mail e senha como forma de login, sem login social (2026-12-09).
 - MariaDB 11.8 em todos os ambientes (2026-12-10).
+- `mysqlclient` como driver e branch `iteracao/01-02-mariadb-usuario` aprovados (2026-12-11).
 
 ## Plano técnico
 
@@ -44,11 +45,11 @@ O projeto se conecta a um MariaDB 11.8 local e tem um modelo de usuário própri
 
 ## Critérios de aceitação
 
-- [ ] `uv run python manage.py check` termina sem erros com o MariaDB local configurado.
-- [ ] `uv run python manage.py showmigrations` mostra a migração inicial de `contas` aplicada no banco local.
-- [ ] `uv run python manage.py test apps.contas` passa, incluindo os testes de e-mail duplicado e de fuso horário inválido.
+- [x] `uv run python manage.py check` termina sem erros com o MariaDB local configurado.
+- [x] `uv run python manage.py showmigrations` mostra a migração inicial de `contas` aplicada no banco local.
+- [x] `uv run python manage.py test apps.contas` passa, incluindo os testes de e-mail duplicado e de fuso horário inválido.
 - [ ] `uv run python manage.py createsuperuser` pede e-mail, não nome de usuário (verificado manualmente e registrado no diário).
-- [ ] `settings.AUTH_USER_MODEL` vale `"contas.Usuario"`.
+- [x] `settings.AUTH_USER_MODEL` vale `"contas.Usuario"`.
 
 ## Tarefas do desenvolvedor
 

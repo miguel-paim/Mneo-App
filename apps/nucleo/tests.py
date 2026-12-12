@@ -26,6 +26,7 @@ class ConfiguracaoTests(SimpleTestCase):
         ambiente = {
             chave: valor for chave, valor in os.environ.items() if not chave.startswith("DJANGO_")
         }
+        ambiente.update(DJANGO_DB_NAME="x", DJANGO_DB_USER="x", DJANGO_DB_PASSWORD="x")
         ambiente.update(variaveis)
         ambiente["DJANGO_SETTINGS_MODULE"] = settings_modulo
         return subprocess.run(
