@@ -48,7 +48,7 @@ O projeto se conecta a um MariaDB 11.8 local e tem um modelo de usuário própri
 - [x] `uv run python manage.py check` termina sem erros com o MariaDB local configurado.
 - [x] `uv run python manage.py showmigrations` mostra a migração inicial de `contas` aplicada no banco local.
 - [x] `uv run python manage.py test apps.contas` passa, incluindo os testes de e-mail duplicado e de fuso horário inválido.
-- [ ] `uv run python manage.py createsuperuser` pede e-mail, não nome de usuário (verificado manualmente e registrado no diário).
+- [x] `uv run python manage.py createsuperuser` pede e-mail, não nome de usuário (verificado manualmente e registrado no diário).
 - [x] `settings.AUTH_USER_MODEL` vale `"contas.Usuario"`.
 
 ## Tarefas do desenvolvedor

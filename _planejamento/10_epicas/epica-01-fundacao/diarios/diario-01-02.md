@@ -7,7 +7,7 @@
 
 ## Resumo
 
-O projeto agora se conecta a um MariaDB por variáveis de ambiente e tem a app `contas` com o model `Usuario`, que entra por e-mail e não tem nome de usuário. A primeira migração do projeto cria essa tabela. O desenvolvedor instalou o MariaDB 11.8.10 no PC e criou o banco `mneo` e o usuário `mneo`. **Minha verificação foi feita num MariaDB 10.11.14**, a única versão que consegui instalar no ambiente da sessão. A confirmação na 11.8 depende dos passos em «Revisão manual».
+O projeto agora se conecta a um MariaDB por variáveis de ambiente e tem a app `contas` com o model `Usuario`, que entra por e-mail e não tem nome de usuário. A primeira migração do projeto cria essa tabela. O desenvolvedor instalou o MariaDB 11.8.10 no PC e criou o banco `mneo` e o usuário `mneo`. Minha verificação foi feita num MariaDB 10.11.14, a única versão que consegui instalar no ambiente da sessão; a confirmação na 11.8 veio do PC do desenvolvedor (seção «Revisão manual do desenvolvedor, resultado»).
 
 ## Arquivos criados ou modificados
 
@@ -48,10 +48,10 @@ Contra o MariaDB **10.11.14** do ambiente da sessão (`SELECT VERSION();`):
 
 ## Critérios de aceitação
 
-- [x] `check` sem erros com o MariaDB configurado (10.11.14 na sessão; falta a confirmação do PC).
+- [x] `check` sem erros com o MariaDB configurado (10.11.14 na sessão; `check` também sem erros no PC, na 11.8.10).
 - [x] `showmigrations` mostra `0001_initial` de `contas` aplicada (banco da sessão).
 - [x] `test apps.contas` passa, com os testes de e-mail duplicado e de fuso inválido (12 de 12).
-- [ ] `createsuperuser` pede e-mail: o prompt `E-mail:` apareceu no terminal simulado, mas o critério pede verificação manual do desenvolvedor no PC. Fica sem marcar até lá.
+- [x] `createsuperuser` pede e-mail: no PC do desenvolvedor, o primeiro campo foi `E-mail:`; o comando recusou um e-mail já cadastrado (`That e-mail is already taken.`), o que mostra que o superusuário já existia no banco `mneo`.
 - [x] `settings.AUTH_USER_MODEL` vale `"contas.Usuario"` (`ConfiguracaoDoModeloTests`).
 
 ## Diferenças entre o planejado e o encontrado
@@ -62,12 +62,18 @@ Contra o MariaDB **10.11.14** do ambiente da sessão (`SELECT VERSION();`):
 - **Variáveis do banco obrigatórias:** `DJANGO_DB_NAME`, `USER` e `PASSWORD` agora são exigidas por todos os settings, inclusive em testes de configuração e no `check --deploy`.
 - **`.env.example`:** troquei o comando de gerar a chave. O anterior produzia chaves com muitos símbolos, difíceis de copiar sem erro.
 
-## Não foi possível verificar
+## Revisão manual do desenvolvedor, resultado
 
-- Comportamento no **MariaDB 11.8**: a colação padrão dele muda (`utf8mb4_uca1400_ai_ci`). O banco `mneo` foi criado com `utf8mb4_unicode_ci` e os testes usam o mesmo, então não é esperada diferença, mas não confirmei.
-- A instalação do `mysqlclient` no Windows: o pacote já traz binário para Python 3.12, mas não testei lá.
+No PC do desenvolvedor (Windows 11, MariaDB 11.8.10, Python 3.12.4):
 
-## Revisão manual do desenvolvedor
+- `check`: sem erros.
+- `test`: 17 testes OK, com o banco de teste criado e apagado sem erro.
+- `migrate`: «No migrations to apply», isto é, as migrações já estavam aplicadas no banco `mneo`.
+- `createsuperuser`: pede `E-mail:`.
+- O `mysqlclient` instalou e conectou no Windows sem compilar nada.
+- Dificuldade encontrada: uma primeira tentativa falhou com `Access denied for user 'mneo'@'localhost'`, porque a senha do `.env` era diferente da gravada no MariaDB. Foi resolvida com `ALTER USER`. O comando `mariadb` não está no caminho do Windows depois da instalação, então a conferência de versão foi feita no cliente gráfico do MariaDB (`SELECT VERSION();` = `11.8.10-MariaDB`).
+
+## Roteiro da revisão manual
 
 No PC, na branch `iteracao/01-02-mariadb-usuario`:
 
@@ -89,9 +95,9 @@ No PC, na branch `iteracao/01-02-mariadb-usuario`:
 
 ## Revisão
 
-- **Resultado frente ao objetivo:** cumprido na versão 10.11 da sessão; falta a confirmação na 11.8 do PC.
+- **Resultado frente ao objetivo:** cumprido, verificado na 10.11 da sessão e na 11.8.10 do PC do desenvolvedor.
 - **O que aprendemos:** o que o Django aceita como e-mail (só ASCII no início) já elimina o risco de colação que a iteração temia.
-- **O que muda para o que vem a seguir:** a 01-04 precisa criar o banco no Alwaysdata e passar `DJANGO_DB_*` ao servidor; a Épica 02 reaproveita o `Usuario` e acrescenta a confirmação de e-mail.
+- **O que muda para o que vem a seguir:** o guia de instalação para Windows deveria avisar que o comando `mariadb` não fica no PATH e que a senha do banco precisa ser igual no `.env` e no MariaDB. A 01-04 precisa criar o banco no Alwaysdata e passar `DJANGO_DB_*` ao servidor; a Épica 02 reaproveita o `Usuario` e acrescenta a confirmação de e-mail.
 
 ## Commit sugerido
 
