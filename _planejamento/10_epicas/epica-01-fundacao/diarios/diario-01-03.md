@@ -77,7 +77,7 @@ No PC, na branch `iteracao/01-03-template-tailwind-traducao` (depois de `git fet
 1. Recompile com o seu executável: `.\tailwindcss.exe -i static/src/app.css -o static/css/app.css --minify`. O resultado deve ser idêntico ao meu (compare com `git diff --word-diff=porcelain static/css/app.css`, sem linhas `+` ou `-`).
 2. `uv run --env-file .env python manage.py test`: deve mostrar 22 testes OK.
 3. `uv run --env-file .env python manage.py runserver` e abra <http://127.0.0.1:8000/>: título «Mneo», frase em destaque e o texto auxiliar em cinza. Reduza a janela até a largura de um celular e, nas configurações do Windows, alterne entre o tema claro e o escuro: as cores devem mudar sozinhas.
-4. `uv run --env-file .env python manage.py makemessages -l pt_BR` (usa o gettext instalado): deve terminar sem erros e sem alterar o `django.po`.
+4. `uv run --env-file .env python manage.py makemessages -l pt_BR --no-location --no-obsolete` (usa o gettext instalado): deve terminar sem erros, e `git status` deve continuar limpo.
 
 ## Resultado da revisão manual
 
@@ -86,6 +86,7 @@ No PC do desenvolvedor (Windows 11):
 - Recompilação com o standalone v4.3.5: «Done in 266ms»; o arquivo gerado tem os mesmos 7629 bytes e `git diff --word-diff=porcelain` não mostrou nenhuma palavra diferente. O conteúdo é idêntico ao do `app.css` commitado.
 - O Git marcou o arquivo como modificado só por causa da conversão de fim de linha do Windows (`LF will be replaced by CRLF`).
 - `test`: 22 testes OK. `runserver`: página `/`, CSS e as três fontes carregaram com 200; `/favicon.ico` deu 404, esperado até a Épica 02. `makemessages -l pt_BR` terminou sem erro.
+- O `makemessages` rodado no Windows reescreveu o `django.po` com caminhos `.\apps\...` e outra data de geração, uma diferença sem mudança de texto. O desenvolvedor descartou a mudança. Para não se repetir, regenerei o catálogo com `--no-location --no-obsolete` (sem as linhas de caminho), e duas execuções seguidas deram arquivos idênticos. Proposta P-002 registrada em `propostas-documentos-protegidos.md`.
 - Havia um arquivo extra `tailwindcss.exe.exe`, criado ao renomear com a extensão oculta; o desenvolvedor o apagou.
 
 ## Decisões tomadas
@@ -96,6 +97,7 @@ No PC do desenvolvedor (Windows 11):
 
 ## Pendências e riscos
 
+- A proposta P-002 (comando do `makemessages` com `--no-location --no-obsolete` no `AGENTS.md`) segue pendente de decisão.
 - Depois de baixar o `.gitattributes`, o desenvolvedor roda `git add --renormalize .` e `git status` no PC para o Git reaplicar os fins de linha; o `status` deve ficar limpo.
 
 ## Revisão
