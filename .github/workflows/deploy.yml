@@ -1,0 +1,60 @@
+# Publica no Alwaysdata a cada atualização da main.
+# Os segredos ficam nos Secrets do repositório (Settings > Secrets and variables > Actions).
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+# Um deploy por vez; um novo espera o anterior terminar, sem cancelá-lo no meio.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Preparar a chave SSH
+        env:
+          SSH_KEY: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+          SSH_HOST: ${{ secrets.ALWAYSDATA_SSH_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Atualizar o código e o banco no servidor
+        env:
+          SSH_USER: ${{ secrets.ALWAYSDATA_SSH_USER }}
+          SSH_HOST: ${{ secrets.ALWAYSDATA_SSH_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy_key "$SSH_USER@$SSH_HOST" 'bash -s' <<'REMOTO'
+          set -euo pipefail
+          export PATH="$HOME/.local/bin:$PATH"
+          cd "$HOME/Mneo-App"
+          git pull --ff-only
+          uv sync --locked --no-dev
+          uv run --env-file "$HOME/mneo.env" python manage.py migrate --noinput
+          uv run --env-file "$HOME/mneo.env" python manage.py collectstatic --noinput
+          REMOTO
+
+      - name: Reiniciar o site
+        env:
+          API_TOKEN: ${{ secrets.ALWAYSDATA_API_TOKEN }}
+          ACCOUNT: ${{ secrets.ALWAYSDATA_ACCOUNT }}
+          SITE_ID: ${{ secrets.ALWAYSDATA_SITE_ID }}
+        run: |
+          curl --fail --silent --show-error --request POST \
+            --user "$API_TOKEN account=$ACCOUNT:" \
+            "https://api.alwaysdata.com/v1/site/$SITE_ID/restart/"
+
+      - name: Conferir que o site respondeu
+        run: |
+          curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors \
+            https://mneo-app.alwaysdata.net/saude/
