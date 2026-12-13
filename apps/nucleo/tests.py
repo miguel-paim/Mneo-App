@@ -2,9 +2,11 @@ import os
 import re
 import subprocess
 import sys
+from unittest import mock
 
 from django.conf import settings
-from django.test import SimpleTestCase
+from django.db import OperationalError
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 
@@ -51,12 +53,22 @@ class RecursosExternosTests(SimpleTestCase):
             self.assertIn(token, css)
 
 
-class SaudeTests(SimpleTestCase):
+class SaudeTests(TestCase):
     def test_responde_ok(self):
         resposta = self.client.get(reverse("nucleo:saude"))
 
         self.assertEqual(resposta.status_code, 200)
         self.assertEqual(resposta.json(), {"status": "ok"})
+
+    def test_responde_503_quando_o_banco_esta_fora_sem_expor_o_erro(self):
+        erro = OperationalError("Access denied for user 'mneo'@'localhost' (using password: YES)")
+        with mock.patch("apps.nucleo.views.connection.cursor", side_effect=erro):
+            resposta = self.client.get(reverse("nucleo:saude"))
+
+        self.assertEqual(resposta.status_code, 503)
+        self.assertEqual(resposta.json(), {"status": "indisponivel"})
+        self.assertNotIn("Access denied", resposta.content.decode())
+        self.assertNotIn("mneo", resposta.content.decode())
 
     def test_recusa_metodo_que_nao_e_get(self):
         resposta = self.client.post(reverse("nucleo:saude"))
@@ -105,3 +117,21 @@ class ConfiguracaoTests(SimpleTestCase):
 
         self.assertEqual(resultado.returncode, 0, resultado.stderr)
         self.assertEqual(resultado.stdout.strip(), "False")
+
+    def test_producao_confia_so_no_proprio_dominio_e_protege_cookies(self):
+        resultado = self._iniciar_django(
+            "config.settings.prod",
+            DJANGO_SECRET_KEY="teste",
+            DJANGO_ALLOWED_HOSTS="mneo-app.alwaysdata.net",
+            codigo=(
+                "from django.conf import settings as s;"
+                "print(s.CSRF_TRUSTED_ORIGINS, s.SECURE_SSL_REDIRECT, "
+                "s.SESSION_COOKIE_SECURE, s.CSRF_COOKIE_SECURE, s.SECURE_HSTS_SECONDS)"
+            ),
+        )
+
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        self.assertEqual(
+            resultado.stdout.strip(),
+            "['https://mneo-app.alwaysdata.net'] True True True 0",
+        )

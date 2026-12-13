@@ -1,7 +1,7 @@
 # Iteração 01-04 · Primeiro deploy no Alwaysdata
 
 - **Épica:** 01 · Fundação
-- **Estado:** Pendente
+- **Estado:** Em andamento
 - **Branch sugerida:** iteracao/01-04-deploy-alwaysdata
 - **Depende de:** 01-02, 01-03
 - **Especificação:** —
@@ -50,10 +50,10 @@ A versão da branch `main` roda no Alwaysdata com os settings de produção, e a
 
 ## Critérios de aceitação
 
-- [ ] `uv run python manage.py check --deploy --settings=config.settings.prod` (com variáveis de exemplo) não mostra avisos, ou cada aviso está justificado no diário.
-- [ ] Testes da rota `/saude/` passam: 200 com o banco disponível e 503 com o banco indisponível.
+- [x] `uv run python manage.py check --deploy --settings=config.settings.prod` (com variáveis de exemplo) não mostra avisos, ou cada aviso está justificado no diário.
+- [x] Testes da rota `/saude/` passam: 200 com o banco disponível e 503 com o banco indisponível.
 - [ ] O workflow `deploy` termina com sucesso na aba Actions do GitHub após o merge na `main` (link da execução no diário).
-- [ ] `grep` no workflow não encontra chaves, senhas nem tokens literais, só referências a `secrets.*`.
+- [x] `grep` no workflow não encontra chaves, senhas nem tokens literais, só referências a `secrets.*`.
 - [ ] `GET https://mneo-app.alwaysdata.net/saude/` responde 200 em produção, registrado no diário com data e hora.
 - [ ] `GET https://mneo-app.alwaysdata.net/` em produção carrega o CSS (resposta 200 para `app.css`) e a página não mostra a tela de erro de debug do Django.
 
