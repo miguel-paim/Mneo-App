@@ -22,6 +22,7 @@ O app tem um template base em português, um CSS compilado pelo Tailwind CSS v4 
 | `static/fonts/` | Bricolage Grotesque 600, Figtree 400 e 600 (`woff2`, só o subconjunto latino) e as licenças OFL |
 | `locale/pt_BR/LC_MESSAGES/django.po` | Catálogo gerado por `makemessages` |
 | `apps/nucleo/tests.py` | Testes da página inicial e dos recursos externos |
+| `.gitattributes` | Força o fim de linha LF em todo o repositório (veja «Resultado da revisão manual») |
 
 ### Para que serve cada peça
 
@@ -73,19 +74,29 @@ O app tem um template base em português, um CSS compilado pelo Tailwind CSS v4 
 
 No PC, na branch `iteracao/01-03-template-tailwind-traducao` (depois de `git fetch` e `git switch`):
 
-1. Recompile com o seu executável: `.\tailwindcss.exe -i static/src/app.css -o static/css/app.css --minify`. Em seguida, `git status`: se `static/css/app.css` **não** aparecer como modificado, o resultado é idêntico ao meu.
+1. Recompile com o seu executável: `.\tailwindcss.exe -i static/src/app.css -o static/css/app.css --minify`. O resultado deve ser idêntico ao meu (compare com `git diff --word-diff=porcelain static/css/app.css`, sem linhas `+` ou `-`).
 2. `uv run --env-file .env python manage.py test`: deve mostrar 22 testes OK.
 3. `uv run --env-file .env python manage.py runserver` e abra <http://127.0.0.1:8000/>: título «Mneo», frase em destaque e o texto auxiliar em cinza. Reduza a janela até a largura de um celular e, nas configurações do Windows, alterne entre o tema claro e o escuro: as cores devem mudar sozinhas.
 4. `uv run --env-file .env python manage.py makemessages -l pt_BR` (usa o gettext instalado): deve terminar sem erros e sem alterar o `django.po`.
 
+## Resultado da revisão manual
+
+No PC do desenvolvedor (Windows 11):
+
+- Recompilação com o standalone v4.3.5: «Done in 266ms»; o arquivo gerado tem os mesmos 7629 bytes e `git diff --word-diff=porcelain` não mostrou nenhuma palavra diferente. O conteúdo é idêntico ao do `app.css` commitado.
+- O Git marcou o arquivo como modificado só por causa da conversão de fim de linha do Windows (`LF will be replaced by CRLF`).
+- `test`: 22 testes OK. `runserver`: página `/`, CSS e as três fontes carregaram com 200; `/favicon.ico` deu 404, esperado até a Épica 02. `makemessages -l pt_BR` terminou sem erro.
+- Havia um arquivo extra `tailwindcss.exe.exe`, criado ao renomear com a extensão oculta; o desenvolvedor o apagou.
+
 ## Decisões tomadas
 
+- `.gitattributes` com `* text=auto eol=lf` aprovado pelo desenvolvedor: com `core.autocrlf` ligado no Windows, os scripts `.sh` de `.claude/hooks` seriam baixados com CRLF e o Bash não os executaria; o `app.css` e o `.po` também apareciam como modificados sem mudança real.
 - Tokens e escala do `DESIGN.md` aplicados como estão, sem valores novos. O seletor `[data-tema="escuro"]` ficou preparado, como a seção 9 do `DESIGN.md` pede, mas ainda não há botão que o use.
 - Aviso do `.gitignore`: o nome `tailwindcss` ignora o executável, mas não a pasta `static/css/`.
 
 ## Pendências e riscos
 
-- Se o seu `app.css` recompilado diferir do meu, vale o do seu standalone: eu o commito no lugar, sem mudar mais nada.
+- Depois de baixar o `.gitattributes`, o desenvolvedor roda `git add --renormalize .` e `git status` no PC para o Git reaplicar os fins de linha; o `status` deve ficar limpo.
 
 ## Revisão
 
