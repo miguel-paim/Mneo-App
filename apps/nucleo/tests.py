@@ -1,10 +1,54 @@
 import os
+import re
 import subprocess
 import sys
 
 from django.conf import settings
 from django.test import SimpleTestCase
 from django.urls import reverse
+
+
+class InicioTests(SimpleTestCase):
+    def test_pagina_inicial_responde_200_em_pt_br_com_um_unico_h1(self):
+        resposta = self.client.get(reverse("nucleo:inicio"))
+        html = resposta.content.decode()
+
+        self.assertEqual(resposta.status_code, 200)
+        self.assertIn('<html lang="pt-BR">', html)
+        self.assertEqual(len(re.findall(r"<h1[\s>]", html)), 1)
+        self.assertEqual(len(re.findall(r"<main[\s>]", html)), 1)
+
+    def test_pagina_inicial_carrega_o_css_do_proprio_app(self):
+        html = self.client.get(reverse("nucleo:inicio")).content.decode()
+
+        self.assertIn("/static/css/app.css", html)
+
+
+class RecursosExternosTests(SimpleTestCase):
+    """O app não carrega nada de terceiros em tempo de execução (AGENTS.md, regra de front-end)."""
+
+    def test_templates_nao_referenciam_enderecos_externos(self):
+        padrao = re.compile(r"""(?:src|href|action)\s*=\s*["']\s*(?:https?:)?//""", re.IGNORECASE)
+        arquivos = [
+            *settings.BASE_DIR.glob("templates/**/*.html"),
+            *settings.BASE_DIR.glob("apps/*/templates/**/*.html"),
+        ]
+
+        self.assertTrue(arquivos)
+        for arquivo in arquivos:
+            self.assertIsNone(padrao.search(arquivo.read_text(encoding="utf-8")), arquivo)
+
+    def test_css_compilado_nao_carrega_recursos_externos(self):
+        css = (settings.BASE_DIR / "static" / "css" / "app.css").read_text(encoding="utf-8")
+
+        self.assertIsNone(re.search(r"""url\(\s*["']?(?:https?:)?//""", css))
+        self.assertIsNone(re.search(r"""@import\s+(?:url\()?\s*["']?(?:https?:)?//""", css))
+
+    def test_css_compilado_traz_os_tokens_do_design(self):
+        css = (settings.BASE_DIR / "static" / "css" / "app.css").read_text(encoding="utf-8")
+
+        for token in ("--color-primaria", "--color-em-breve", "--font-display", "--font-texto"):
+            self.assertIn(token, css)
 
 
 class SaudeTests(SimpleTestCase):

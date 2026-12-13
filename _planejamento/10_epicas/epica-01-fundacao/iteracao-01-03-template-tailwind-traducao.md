@@ -1,7 +1,7 @@
 # Iteração 01-03 · Template base, Tailwind v4 e tradução
 
 - **Épica:** 01 · Fundação
-- **Estado:** Pendente
+- **Estado:** Em revisão
 - **Branch sugerida:** iteracao/01-03-template-tailwind-traducao
 - **Depende de:** 01-01
 - **Especificação:** —
@@ -23,6 +23,7 @@ O app tem um template base em português, com o CSS compilado pelo Tailwind CSS 
 ## Decisões do desenvolvedor
 
 - Paleta "Calmo e pontual" e tipografia Bricolage Grotesque + Figtree aprovadas (2026-12-09).
+- Branch `iteracao/01-03-template-tailwind-traducao` aprovada (2026-12-11). Tailwind CSS standalone v4.3.5 e GNU gettext instalados no PC do desenvolvedor.
 
 ## Plano técnico
 
@@ -45,11 +46,11 @@ O app tem um template base em português, com o CSS compilado pelo Tailwind CSS 
 
 ## Critérios de aceitação
 
-- [ ] `GET /` responde 200 e o HTML tem `<html lang="pt-BR">` e um único `<h1>`, verificado por teste automatizado.
-- [ ] O CLI do Tailwind gera `static/css/app.css` sem erros, e o arquivo contém as variáveis `--color-primaria` e `--color-em-breve`.
-- [ ] `uv run python manage.py makemessages -l pt_BR` gera `locale/pt_BR/LC_MESSAGES/django.po` com os textos da página inicial.
-- [ ] Nenhuma requisição a domínios externos ao carregar `/` (verificado na aba de rede do navegador ou com uma busca por `http` nos templates e no CSS).
-- [ ] Contraste do texto da página inicial conforme a tabela do `DESIGN.md`, nos dois modos (verificado com axe ou Lighthouse).
+- [x] `GET /` responde 200 e o HTML tem `<html lang="pt-BR">` e um único `<h1>`, verificado por teste automatizado.
+- [x] O CLI do Tailwind gera `static/css/app.css` sem erros, e o arquivo contém as variáveis `--color-primaria` e `--color-em-breve`.
+- [x] `uv run python manage.py makemessages -l pt_BR` gera `locale/pt_BR/LC_MESSAGES/django.po` com os textos da página inicial.
+- [x] Nenhuma requisição a domínios externos ao carregar `/` (verificado na aba de rede do navegador ou com uma busca por `http` nos templates e no CSS).
+- [x] Contraste do texto da página inicial conforme a tabela do `DESIGN.md`, nos dois modos (verificado com axe ou Lighthouse).
 
 ## Tarefas do desenvolvedor
 

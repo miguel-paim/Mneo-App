@@ -1,0 +1,11 @@
+# Fim de linha: sempre LF no repositório e na cópia de trabalho, em qualquer sistema.
+# Sem isso, o Git no Windows converte para CRLF, o que quebra scripts .sh e deixa
+# arquivos gerados (app.css, .po) "modificados" sem mudança real.
+* text=auto eol=lf
+*.sh text eol=lf
+*.po text eol=lf
+
+# Arquivos binários: o Git não deve mexer neles.
+*.woff2 binary
+*.png binary
+*.ico binary

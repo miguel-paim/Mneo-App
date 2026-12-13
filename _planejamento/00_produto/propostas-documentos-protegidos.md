@@ -13,6 +13,7 @@ Mudanças que os agentes propõem para `AGENTS.md`, `DESIGN.md`, `README.md`, `_
 | ID | Documento e seção | Origem | Data | Estado |
 | :- | :---------------- | :----- | :--- | :----- |
 | P-001 | `AGENTS.md` · 6. Comandos | Iteração 01-01 | 2026-12-11 | Pendente |
+| P-002 | `AGENTS.md` · 6. Comandos | Iteração 01-03 | 2026-12-13 | Pendente |
 
 ## P-001 · Carregar o `.env` nos comandos de desenvolvimento
 
@@ -40,3 +41,17 @@ uv run --env-file .env python manage.py test        # testes (obrigatórios os p
 ```
 
 E acrescentar, logo depois do bloco: «Os demais comandos `manage.py` também levam `--env-file .env`. O agente nunca lê o `.env`: o uv o carrega sem que o conteúdo passe pela conversa.»
+
+## P-002 · Gerar o catálogo de traduções sem os caminhos dos arquivos
+
+- **Documento:** `AGENTS.md`
+- **Seção:** 6. Comandos
+- **Por quê:** o `makemessages` escreve em cada texto o caminho do arquivo e a linha (`#: apps/contas/admin.py:15`). No Windows os caminhos saem com barra invertida (`.\apps\contas\admin.py`), então rodar o comando em dois sistemas gera diferenças enormes sem mudança de texto. Com `--no-location` e `--no-obsolete`, o `.po` fica igual em qualquer sistema e só muda quando um texto muda. Verificado: duas execuções seguidas dão arquivos idênticos.
+
+**Texto atual:** o `AGENTS.md` não traz nenhum comando de tradução.
+
+**Texto proposto**, para acrescentar ao bloco de comandos:
+
+```text
+uv run --env-file .env python manage.py makemessages -l pt_BR --no-location --no-obsolete   # atualiza o catálogo (um idioma por vez)
+```
